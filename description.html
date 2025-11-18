@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+   <!--=============== FAVICON ===============-->
+   <link rel="shortcut icon" href="assets/img/logos/L-1.png" type="image/x-icon">
+
+   <!--=============== REMIXICONS ===============-->
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.2.0/remixicon.css">
+
+   <!--=============== SWIPER CSS ===============-->
+   <link rel="stylesheet" href="assets/css/swiper-bundle.min.css">
+
+   <!--=============== CSS ===============-->
+   <link rel="stylesheet" href="assets/css/styles.css">
+
+   <!--=============== ESTILOS PARA ESTA PÁGINA ===============-->
+   <style>
+      /* Estilos para el nuevo slider de galería en description.html */
+      .description-page-container {
+         /* Empuja el contenido hacia abajo para que no lo tape el header fijo */
+         padding-top: 7rem;
+         padding-bottom: 3rem;
+      }
+
+      /* Estilos para la imagen principal del slider */
+      .swiper-container-gallery-main {
+         width: 100%;
+         border-radius: 10px;
+         box-shadow: 0 4px 16px hsla(255, 90%, 8%, .1);
+         border: 3px solid var(--gray-border);
+         margin-bottom: 1rem;
+         /* Oculta los botones de swiper hasta que se inicialice */
+      }
+
+      .swiper-container-gallery-main .swiper-slide img {
+         width: 100%;
+         height: 400px;
+         /* Puedes ajustar esta altura */
+         object-fit: cover;
+         border-radius: 8px;
+      }
+
+      /* Estilos para las miniaturas */
+      .swiper-container-gallery-thumbs {
+         height: 100px;
+         padding: 0.5rem 0;
+      }
+
+      .swiper-container-gallery-thumbs .swiper-slide {
+         width: 25%;
+         height: 100%;
+         opacity: 0.6;
+         cursor: pointer;
+         border-radius: 5px;
+         overflow: hidden;
+         border: 2px solid var(--gray-border);
+         transition: opacity .3s, border-color .3s;
+      }
+
+      .swiper-container-gallery-thumbs .swiper-slide:hover {
+         opacity: 1;
+      }
+
+      .swiper-container-gallery-thumbs .swiper-slide-thumb-active {
+         opacity: 1;
+         border-color: var(--first-color);
+      }
+
+      .swiper-container-gallery-thumbs .swiper-slide img {
+         width: 100%;
+         height: 100%;
+         object-fit: cover;
+      }
+
+      /* Estilos para el contenido de la descripción */
+      .description-content {
+         margin-top: 2.5rem;
+         color: var(--text-color);
+         line-height: 1.7;
+      }
+
+      .description-content ul {
+         list-style: disc;
+         margin-left: 2rem;
+         margin-top: 1rem;
+         margin-bottom: 1rem;
+      }
+
+      .description-content li {
+         margin-bottom: 0.5rem;
+      }
+
+      .description-content p {
+         margin-bottom: 1rem;
+      }
+
+      /* Ajuste para los botones de navegación de swiper */
+      .description-page-container .swiper-button-next,
+      .description-page-container .swiper-button-prev {
+         top: 50%;
+         width: 38px;
+         height: 38px;
+         background-color: hsla(0, 0%, 100%, .8);
+         box-shadow: 0 2px 8px hsla(255, 8%, 4%, .2);
+         border-radius: 50%;
+         font-size: 1.8rem;
+         color: var(--title-color);
+         transform: translateY(-50%);
+      }
+
+      .description-page-container .swiper-button-prev {
+         left: 1rem;
+      }
+
+      .description-page-container .swiper-button-next {
+         right: 1rem;
+      }
+
+      .description-page-container .swiper-button-prev:after,
+      .description-page-container .swiper-button-next:after {
+         content: "";
+         /* Ocultar flechas por defecto */
+      }
+
+      .description-page-container .swiper-button-next i,
+      .description-page-container .swiper-button-prev i {
+         font-size: 1.5rem;
+      }
+   </style>
+
+   <title>Detalle del Servicio - BASA-SIE</title>
+</head>
+
+<body>
+   <!--==================== HEADER ====================-->
+   <!-- Se incluye el mismo header de tu página principal -->
+   <header class="header" id="header">
+      <nav class="nav container">
+         <a href="index.html" class="nav__logo">
+            <img src="assets/img/logos/L-1.png" alt="Logo" class="Lg">
+            <span>BASA-SIE</span>
+         </a>
+
+         <div class="nav__menu" id="nav-menu">
+            <ul class="nav__list">
+               <li>
+                  <a href="index.html#home" class="nav__link">Inicio</a>
+               </li>
+
+               <li>
+                  <a href="index.html#about" class="nav__link">Nosotros</a>
+               </li>
+
+               <li>
+                  <a href="index.html#services" class="nav__link">Servicios</a>
+               </li>
+
+               <li>
+                  <a href="index.html#projects" class="nav__link">Proyectos</a>
+               </li>
+
+               <li>
+                  <a href="index.html#contact" class="nav__link button">Contacto</a>
+               </li>
+            </ul>
+
+            <!-- Close button -->
+            <div class="nav__close" id="nav-close">
+               <i class="ri-close-large-line"></i>
+            </div>
+         </div>
+
+         <!-- Toggle menu -->
+         <div class="nav__toggle" id="nav-toggle">
+            <i class="ri-apps-2-line"></i>
+         </div>
+      </nav>
+   </header>
+
+   <!--==================== MAIN ====================-->
+   <main class="main">
+      <section class="section description-page-container" id="description-main">
+         <div class="container">
+            <!-- Botón para Volver -->
+            <a href="index.html#services" class="button"
+               style="margin-bottom: 2rem; display: inline-flex; align-items: center; gap: 0.5rem;">
+               <i class="ri-arrow-left-line"></i>
+               Volver a Servicios
+            </a>
+
+            <!-- Título del Servicio (se llenará con JS) -->
+            <h1 class="section__title" id="service-title" style="text-align: left; margin-bottom: 2rem;">
+               Cargando servicio...
+            </h1>
+
+            <!-- 
+               SLIDER DE GALERÍA 
+               Se llenará dinámicamente con JS
+            -->
+
+            <!-- Slider Principal -->
+            <div class="swiper swiper-container-gallery-main">
+               <div class="swiper-wrapper" id="main-slider-wrapper">
+                  <!-- Las imágenes se insertarán aquí -->
+               </div>
+               <!-- Botones de navegación -->
+               <div class="swiper-button-prev">
+                  <i class="ri-arrow-left-line"></i>
+               </div>
+               <div class="swiper-button-next">
+                  <i class="ri-arrow-right-line"></i>
+               </div>
+            </div>
+
+            <!-- Slider de Miniaturas (Thumbs) -->
+            <div class="swiper swiper-container-gallery-thumbs">
+               <div class="swiper-wrapper" id="thumb-slider-wrapper">
+                  <!-- Las miniaturas se insertarán aquí -->
+               </div>
+            </div>
+
+            <!-- 
+               CONTENIDO DE LA DESCRIPCIÓN 
+            -->
+            <div class="description-content">
+               <h2 class="section__title"
+                  style="text-align: left; font-size: var(--h2-font-size); margin-bottom: 1rem;">
+                  Descripción del Servicio
+               </h2>
+
+               <!-- La descripción detallada se llenará con JS -->
+               <div id="service-description" style="font-size: var(--normal-font-size);">
+                  <p>Cargando descripción...</p>
+               </div>
+            </div>
+         </div>
+      </section>
+   </main>
+
+   <!--==================== FOOTER ====================-->
+   <!-- Se incluye el mismo footer de tu página principal -->
+   <footer class="footer">
+      <div class="footer__container container grid">
+         <div>
+            <a href="index.html" class="footer__logo">
+               <img src="assets/img/logos/L-1.png" alt="Logo" class="Lg">
+               <span>BASA SIE</span>
+            </a>
+
+            <p class="footer__description">
+               Servicios de ingeniería, mantenimiento <br> y proyectos eléctricos.
+            </p>
+
+            <address class="footer__email">
+               Email: sie.basa@live.com.mx
+            </address>
+         </div>
+
+         <div class="footer__content grid">
+            <div>
+               <h3 class="footer__title">Empresa</h3>
+
+               <ul class="footer__links">
+                  <li>
+                     <a href="index.html#about" class="footer__link">Nosotros</a>
+                  </li>
+
+                  <li>
+                     <a href="index.html#services" class="footer__link">Servicios</a>
+                  </li>
+
+                  <li>
+                     <a href="index.html#projects" class="footer__link">Proyectos</a>
+                  </li>
+               </ul>
+            </div>
+
+            <div>
+               <h3 class="footer__title">Información</h3>
+
+               <ul class="footer__list">
+                  <li>
+                     <address class="footer__info">
+                        H. Matamoros, Tam. <br>
+                        Col. 14 de Febrero
+                     </address>
+                  </li>
+
+                  <li>
+                     <!-- Reemplaza este horario -->
+                     <address class="footer__info">Lun - Vie <br> 8:00AM - 6:00PM</address>
+                  </li>
+               </ul>
+            </div>
+
+            <div>
+               <h3 class="footer__title">Redes Sociales</h3>
+
+               <div class="footer__social">
+                  <!-- Pon tu enlace real de Facebook -->
+                  <a href="https://www.facebook.com/" target="_blank" class="footer__social-link">
+                     <i class="ri-facebook-circle-line"></i>
+                  </a>
+                  <!-- Pon tu enlace real de Instagram -->
+                  <a href="https://www.instagram.com/" target="_blank" class="footer__social-link">
+                     <i class="ri-instagram-line"></i>
+                  </a>
+                  <!-- Pon tu enlace real de Twitter/X -->
+                  <a href="https://twitter.com/" target="_blank" class="footer__social-link">
+                     <i class="ri-twitter-x-fill"></i>
+                  </a>
+               </div>
+            </div>
+         </div>
+      </div>
+
+      <span class="footer__copy">
+         &#169; Todos los derechos reservados por BASA SIE
+      </span>
+   </footer>
+
+   <!--========== SCROLL UP ==========-->
+   <a href="#" class="scrollup" id="scroll-up">
+      <i class="ri-arrow-up-line"></i>
+   </a>
+
+   <!--=============== SCROLLREVEAL ===============-->
+   <script src="assets/js/scrollreveal.min.js"></script>
+
+   <!--=============== SWIPER JS ===============-->
+   <script src="assets/js/swiper-bundle.min.js"></script>
+
+   <!--=============== MAIN JS ===============-->
+   <!-- Este script maneja el header, el scrollup, etc. -->
+   <script src="assets/js/main.js"></script>
+
+   <!-- 
+      ======================================================================
+      SCRIPT DE CONTENIDO DINÁMICO (PARA ESTA PÁGINA)
+      ======================================================================
+      Este script lee el ID de la URL, carga el slider y la descripción.
+    -->
+   <script>
+      // Esta es tu "base de datos" de descripciones.
+      // He eliminado las clases de Tailwind que tenía el código anterior.
+      const serviceData = {
+         'servicio-1': {
+            title: 'Sistemas Contra Incendio',
+            description: `
+                    <p>Ofrecemos un servicio integral en sistemas contra incendio, vital para la seguridad de su personal e instalaciones. Nos especializamos en:</p>
+                    <ul>
+                        <li>Diseño e ingeniería de sistemas de supresión y detección.</li>
+                        <li>Instalación de tuberías, rociadores, y alarmas.</li>
+                        <li>Mantenimiento preventivo y pruebas hidrostáticas.</li>
+                        <li>Cumplimiento con normativas NFPA y locales.</li>
+                    </ul>
+                    <p>Nuestra experiencia asegura una respuesta eficaz en caso de emergencia.</p>
+                `
+         },
+         'servicio-2': {
+            title: 'Cambio e Instalación de Bombas Nuevas',
+            description: `
+                    <p>Realizamos el suministro, instalación y reemplazo de bombas para diversas aplicaciones, incluyendo:</p>
+                    <ul>
+                        <li>Bombas para sistemas contra incendio (listadas UL/FM).</li>
+                        <li>Bombas para sistemas de agua potable y de proceso.</li>
+                        <li>Bombas sumergibles y de pozo profundo.</li>
+                        <li>Alineación láser y puesta en marcha.</li>
+                    </ul>
+                `
+         },
+         'servicio-3': {
+            title: 'Mantenimiento a Bombas de Combustión a Diesel',
+            description: `
+                    <p>Un servicio crítico para bombas contra incendio. Nuestro mantenimiento asegura que el motor diesel arranque cuando más se necesita. El servicio incluye:</p>
+                    <ul>
+                        <li>Revisión y cambio de filtros (aceite, combustible, aire).</li>
+                        <li>Pruebas de arranque automático y manual.</li>
+                        <li>Inspección del sistema de enfriamiento y baterías.</li>
+                        <li>Revisión de niveles de combustible y aceite.</li>
+                    </ul>
+                `
+         },
+         'servicio-4': {
+            title: 'Mantenimiento a Impulsores y Bombas en General',
+            description: `
+                    <p>Restauramos la eficiencia de sus equipos de bombeo. Nos enfocamos en el mantenimiento correctivo y preventivo de:</p>
+                    <ul>
+                        <li>Reemplazo de sellos mecánicos e impulsores.</li>
+                        <li>Alineación de precisión (láser).</li>
+                        <li>Análisis de vibración y balanceo dinámico.</li>
+                        <li>Revisión de rodamientos y lubricación.</li>
+                    </ul>
+                `
+         },
+         'servicio-5': {
+            title: 'Mantenimiento e Instalación de Hidrantes y Válvulas Seccionales',
+            description: `
+                    <p>Aseguramos la operatividad de su red de agua contra incendio. Nuestros servicios cubren:</p>
+                    <ul>
+                        <li>Inspección y prueba de flujo en hidrantes.</li>
+                        <li>Mantenimiento y reparación de válvulas de seccionamiento (compuerta, mariposa).</li>
+                        <li>Instalación de nuevos hidrantes y postes indicadores de válvula (PIV).</li>
+                        <li>Pintura y señalización de equipos.</li>
+                    </ul>
+                `
+         },
+         'servicio-6': {
+            title: 'Forrado de Tuberías de Proceso y Tanques',
+            description: `
+                    <p>Servicio especializado en aislamiento térmico para eficiencia energética y seguridad personal. Aplicamos:</p>
+                    <ul>
+                        <li>Aislamiento para tuberías de vapor, agua helada y refrigeración.</li>
+                        <li>Forrado de tanques de almacenamiento para conservar temperatura.</li>
+                        <li>Uso de materiales como fibra de vidrio, lana mineral y foamglass.</li>
+                        <li>Acabados en lámina de aluminio y acero inoxidable.</li>
+                    </ul>
+                `
+         },
+         'servicio-7': {
+            title: 'Área Eléctrica: Instalación y Mantenimiento en Alta y Baja Tensión',
+            description: `
+                    <p>Soluciones eléctricas integrales para industria y comercio. Nuestros electricistas certificados se encargan de:</p>
+                    <ul>
+                        <li>Instalación de subestaciones y transformadores (Alta Tensión).</li>
+                        <li>Mantenimiento a tableros de distribución y CCMs (Baja Tensión).</li>
+                        <li>Estudios de calidad de energía y corrección de factor de potencia.</li>
+                        <li>Instalación de alumbrado y contactos.</li>
+                    </ul>
+                `
+         },
+         'servicio-8': {
+            title: 'Movimiento de Maquinas y Equipos con Tortugas y Grúas',
+            description: `
+                    <p>Servicio de maniobras de precisión para la reubicación o instalación de maquinaria pesada. Contamos con:</p>
+                    <ul>
+                        <li>Personal especializado en "rigging".</li>
+                        <li>Uso de tortugas de carga, gatos hidráulicos y grúas.</li>
+                        <li>Desmontaje, movimiento y montaje de equipos.</li>
+                        <li>Nivelación y anclaje de maquinaria.</li>
+                    </ul>
+                `
+         },
+         'servicio-9': {
+            title: 'Diseño y Remodelación en General con Shetrock y Alocumex',
+            description: `
+                    <p>Especialistas en construcción ligera para oficinas y comercios. Creamos espacios funcionales y estéticos mediante:</p>
+                    <ul>
+                        <li>Muros divisorios y plafones de Tablaroca (Shetrock).</li>
+                        <li>Fachadas y recubrimientos con panel de aluminio (Alocumex/Alucobond).</li>
+                        <li>Diseño de interiores y optimización de espacios.</li>
+                        <li>Instalación de acabados, pisos y pintura.</li>
+                    </ul>
+                `
+         },
+         'servicio-10': {
+            title: 'Trabajos de Pintura en General',
+            description: `
+                    <p>Servicio de pintura profesional para interiores, exteriores y estructuras. Cuidamos cada detalle:</p>
+                    <ul>
+                        <li>Pintura vinílica y esmalte para interiores y fachadas.</li>
+                        <li>Aplicación de recubrimientos epóxicos para pisos y áreas de alto tráfico.</li>
+                        <li>Pintura de estructuras metálicas y tuberías.</li>
+                        <li>Preparación de superficie (limpieza, resanado y sellado).</li>
+                    </ul>
+                `
+         },
+         'servicio-11': {
+            title: 'Fabricación e Instalación de Portones Eléctricos',
+            description: `
+                    <p>Diseñamos, fabricamos e instalamos portones eléctricos (automatizados) para uso residencial e industrial.</p>
+                    <ul>
+                        <li>Portones tipo corredizo, abatible y ascendente.</li>
+                        <li>Fabricación en herrería y aluminio.</li>
+                        <li>Instalación de motores y sistemas de control remoto.</li>
+                        <li>Mantenimiento y reparación de portones existentes.</li>
+                    </ul>
+                `
+         },
+         'servicio-12': {
+            title: 'Obra Civil y Construcción en General',
+            description: `
+                    <p>Ejecutamos proyectos de construcción desde la cimentación hasta los acabados.</p>
+                    <ul>
+                        <li>Construcción de cimentaciones y zapatas.</li>
+                        <li>Estructuras de concreto y acero.</li>
+                        <li>Edificación de naves industriales y oficinas.</li>
+                        <li>Ampliaciones y remodelaciones mayores.</li>
+                    </ul>
+                `
+         },
+         'servicio-13': {
+            title: 'Remodelación de Baños, Mingitorios, Lavabos y Espejos',
+            description: `
+                    <p>Modernizamos y renovamos baños institucionales, comerciales y de oficinas.</p>
+                    <ul>
+                        <li>Instalación de muebles sanitarios (mingitorios, lavabos, WC).</li>
+                        <li>Colocación de espejos y accesorios.</li>
+                        <li>Instalación de mamparas y cambio de acabados (pisos y muros).</li>
+                        <li>Trabajos de plomería y electricidad asociados.</li>
+                    </ul>
+                `
+         },
+         'servicio-14': {
+            title: 'Venta e Instalación de Redes, Cámaras y Control de Acceso',
+            description: `
+                    <p>Soluciones de tecnología y seguridad para su empresa.</p>
+                    <ul>
+                        <li>Instalación de cableado estructurado (Redes de datos).</li>
+                        <li>Instalación de cámaras de seguridad (CCTV) análogas e IP.</li>
+                        <li>Sistemas de control de acceso (lectoras de tarjeta, biométricos).</li>
+                        <li>Configuración de DVRs y switches de red.</li>
+                    </ul>
+                `
+         },
+         'servicio-15': {
+            title: 'Cambio, Instalación y Soldadura en Tubería de Proceso',
+            description: `
+                    <p>Servicio de Pailería y soldadura especializada para la industria.</p>
+                    <ul>
+                        <li>Soldadura en tuberías de acero al carbón y acero inoxidable.</li>
+                        <li>Fabricación e instalación de "spools" y soportería.</li>
+                        <li>Conexión de equipos de proceso (bombas, tanques, intercambiadores).</li>
+                        <li>Pruebas de hermeticidad y radiografiado (según se requiera).</li>
+                    </ul>
+                `
+         },
+         'servicio-16': {
+            title: 'Cálculo, Diseño, Fabricación e Instalación de Estructuras',
+            description: `
+                    <p>Desarrollamos proyectos estructurales metálicos desde la ingeniería hasta el montaje.</p>
+                    <ul>
+                        <li>Cálculo y diseño estructural (memorias de cálculo).</li>
+                        <li>Fabricación de vigas, columnas y armaduras en taller.</li>
+                        <li>Montaje de estructuras para naves industriales, mezzanines y techumbres.</li>
+                        <li>Cumplimiento de normativas de construcción.</li>
+                    </ul>
+                `
+         },
+         'servicio-17': {
+            title: 'Desarrollo de Sitios Web Profesionales',
+            description: `
+                    <p>Llevamos su negocio al mundo digital con sitios web profesionales, rápidos y fáciles de administrar. Una presencia en línea sólida es clave para el crecimiento.</p>
+                    <p>Nuestros servicios de desarrollo web incluyen:</p>
+                    <ul>
+                        <li>Diseño web responsivo (adaptable a celulares y tablets).</li>
+                        <li>Desarrollo de tiendas en línea (E-commerce).</li>
+                        <li>Optimización para motores de búsqueda (SEO básico).</li>
+                        <li>Sistemas de gestión de contenido (CMS) para que puedas actualizar tu propio sitio.</li>
+                        <li>Alojamiento (hosting) y mantenimiento web.</li>
+                    </ul>
+                `
+         }
+         // ... puedes agregar más servicios aquí si es necesario
+      };
+
+      // Esta función se ejecuta cuando la página termina de cargar
+      document.addEventListener('DOMContentLoaded', () => {
+
+         // 1. Obtener los parámetros de la URL (ej: ?id=servicio-1)
+         const params = new URLSearchParams(window.location.search);
+         const serviceId = params.get('id'); // 'servicio-1'
+
+         // 2. Encontrar los elementos en el HTML
+         const titleElement = document.getElementById('service-title');
+         const descriptionElement = document.getElementById('service-description');
+         const mainSliderWrapper = document.getElementById('main-slider-wrapper');
+         const thumbSliderWrapper = document.getElementById('thumb-slider-wrapper');
+
+         if (serviceId && serviceData[serviceId]) {
+            // 3. Si encontramos el ID, buscamos la información
+            const data = serviceData[serviceId];
+
+            // 4. Actualizamos el TÍTULO y la DESCRIPCIÓN
+            titleElement.textContent = data.title;
+            descriptionElement.innerHTML = data.description;
+            // Actualizar el título de la pestaña del navegador
+            document.title = `${data.title} - BASA-SIE`;
+
+            // 5. LÓGICA DEL SLIDER DINÁMICO
+
+            // Extraer el número del ID (ej: "servicio-7" -> 7)
+            const serviceNumber = parseInt(serviceId.split('-')[1]);
+
+            if (!isNaN(serviceNumber)) {
+               // Calcular el rango de imágenes
+               // servicio-1 -> (1-1)*10+1 = 1  (rango 1 a 10)
+               // servicio-2 -> (2-1)*10+1 = 11 (rango 11 a 20)
+               // servicio-16 -> (16-1)*10+1 = 151 (rango 151 a 160)
+               const startIndex = (serviceNumber - 1) * 10 + 1;
+               const endIndex = serviceNumber * 10;
+
+               let mainSlidesHTML = '';
+               let thumbSlidesHTML = '';
+
+               // Crear el HTML para cada imagen
+               for (let i = startIndex; i <= endIndex; i++) {
+                  const imagePath = `assets/img/sliderImage/${i}.jpg`;
+
+                  // HTML para el slider principal
+                  mainSlidesHTML += `
+                     <div class="swiper-slide">
+                        <img src="${imagePath}" alt="Imagen ${i} del servicio: ${data.title}" />
+                     </div>
+                  `;
+
+                  // HTML para las miniaturas
+                  thumbSlidesHTML += `
+                     <div class="swiper-slide">
+                        <img src="${imagePath}" alt="Miniatura ${i} del servicio" />
+                     </div>
+                  `;
+               }
+
+               // Insertar el HTML en los sliders
+               mainSliderWrapper.innerHTML = mainSlidesHTML;
+               thumbSliderWrapper.innerHTML = thumbSlidesHTML;
+
+               // 6. INICIALIZAR LOS SLIDERS SWIPER
+               // IMPORTANTE: Se inicializan DESPUÉS de insertar el HTML.
+
+               // Inicializar slider de miniaturas
+               var swiperThumbs = new Swiper(".swiper-container-gallery-thumbs", {
+                  loop: false,
+                  spaceBetween: 10,
+                  slidesPerView: 4, // 4 miniaturas visibles
+                  freeMode: true,
+                  watchSlidesProgress: true,
+               });
+
+               // Inicializar slider principal, y conectarlo con las miniaturas
+               var swiperMain = new Swiper(".swiper-container-gallery-main", {
+                  loop: true,
+                  spaceBetween: 10,
+                  navigation: {
+                     nextEl: ".swiper-button-next",
+                     prevEl: ".swiper-button-prev",
+                  },
+                  thumbs: {
+                     swiper: swiperThumbs, // Conectar con el slider de miniaturas
+                  },
+               });
+            } else {
+               // Error si el ID no tiene un número
+               mainSliderWrapper.innerHTML = '<p>Error: No se pudo cargar la galería.</p>';
+            }
+
+         } else {
+            // 5. Si el ID no existe o no se encuentra, mostramos un error
+            titleElement.textContent = 'Servicio no encontrado';
+            descriptionElement.innerHTML = '<p>El servicio que buscas no existe o el enlace está roto. Por favor, vuelve a la página de servicios.</p>';
+            document.title = 'Error - Servicio no encontrado';
+         }
+      });
+   </script>
+
+</body>
+
+</html>
